@@ -53,8 +53,8 @@
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/letbrocode/mindease-chatbot.git
-cd mindease
+git clone https://github.com/letbrocode/chatbot-proto.git
+cd chatbot-proto
 ```
 
 ---
