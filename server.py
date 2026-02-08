@@ -94,6 +94,7 @@ User: {user_prompt}
 
         return jsonify({"response": bot_reply})
     except Exception as e:
+        print("🔥 Gemini error:", repr(e))
         return jsonify({"error": str(e)}), 500
 
 @app.route("/health", methods=["GET"])

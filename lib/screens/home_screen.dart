@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'; // For loading the JSON file
 import '../widgets/app_drawer.dart';
 import '../widgets/mood_rating_item.dart';
-import 'mood_log_screen.dart'; // Import your MoodLogScreen
+import 'package:provider/provider.dart';
+import '../services/mood_provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,7 +16,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final List<String> _moodEntries = []; // List to keep track of mood entries
   String? _quote; // Variable to store the random quote
   List<dynamic> _quotes = []; // List to store quotes from JSON
 
@@ -54,23 +54,17 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _logMood(String mood) {
-    setState(() {
-      _moodEntries.add(mood); // Add the mood to the entries list
-    });
-
-    // Show visual confirmation
+    Provider.of<MoodProvider>(context, listen: false)
+        .logMood(mood); // USE PROVIDER
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Mood logged: $mood')),
     );
   }
 
   void _navigateToMoodLog() {
-    Navigator.push(
+    Navigator.pushNamed(
       context,
-      MaterialPageRoute(
-        builder: (context) =>
-            MoodLogScreen(moodEntries: _moodEntries), // Pass mood entries
-      ),
+      '/mood_log',
     );
   }
 

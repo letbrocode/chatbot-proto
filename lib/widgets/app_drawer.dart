@@ -15,19 +15,19 @@ class AppDrawer extends StatelessWidget {
                 style: TextStyle(fontSize: 24, color: Colors.white)),
           ),
           _buildDrawerItem(Icons.home, 'Home', () {
-            Navigator.pushReplacementNamed(context, '/home');
+            Navigator.pushNamed(context, '/home');
           }),
           _buildDrawerItem(Icons.chat, 'Chatbot', () {
-            Navigator.pushReplacementNamed(context, '/chatbot');
+            Navigator.pushNamed(context, '/chatbot');
           }),
           _buildDrawerItem(Icons.mood, 'Mood Log', () {
-            Navigator.pushReplacementNamed(context, '/mood_log');
+            Navigator.pushNamed(context, '/mood_log');
           }),
           _buildDrawerItem(Icons.person, 'Profile', () {
-            Navigator.pushReplacementNamed(context, '/profile');
+            Navigator.pushNamed(context, '/profile');
           }),
           _buildDrawerItem(Icons.book, 'Resources', () {
-            Navigator.pushReplacementNamed(context, '/resources');
+            Navigator.pushNamed(context, '/resources');
           }),
         ],
       ),
