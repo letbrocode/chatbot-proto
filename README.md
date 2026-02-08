@@ -70,7 +70,7 @@ pip install flask flask-cors python-dotenv google-genai
 2. Start the Flask server:
 
 ```bash
-python main.py
+python server.py
 ```
 
 - The backend listens on `http://localhost:5000` by default.
